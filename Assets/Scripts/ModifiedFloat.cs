@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,12 +19,14 @@ public class ModifiedFloat
         Percent   // multiplier (1.1 = +10%, 0.5 = half), multiplied together
     }
 
+
     [Serializable]
     public class Modifier
     {
         public ModifierType type;
         [SerializeField] private float value;
         [SerializeField] private bool active = true;
+        
 
         // Runtime-only links. Not serialized: Unity would store a copy of the
         // source stat rather than a reference to the live one.
@@ -88,6 +91,7 @@ public class ModifiedFloat
         }
     }
 
+
     public float BaseValue => baseValue;
 
     public ModifiedFloat(float baseValue)
@@ -111,6 +115,7 @@ public class ModifiedFloat
         }
 
         cached = (baseValue + flatSum) * percentMultiplier;
+
         calculated = true;
     }
 
